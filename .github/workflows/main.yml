@@ -17,10 +17,8 @@ jobs:
     timeout-minutes: 360
 
     steps:
-      - name: Download & Install
-        run: |
-          Invoke-WebRequest -Uri "https://google.com" -OutFile "crd.msi"
-          Start-Process msiexec.exe -Wait -ArgumentList '/I crd.msi /quiet'
+      - name: Install Chrome Remote Desktop
+        run: choco install chrome-remote-desktop-host -y
 
       - name: Setup Windows
         run: |
@@ -29,6 +27,5 @@ jobs:
 
       - name: Keep Running
         run: |
-          Write-Host "Ready! Open https://google.com"
+          Write-Host "Ready!"
           while ($true) { Start-Sleep -Seconds 60 }
-          
