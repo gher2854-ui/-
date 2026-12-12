@@ -1,0 +1,34 @@
+name: Windows-Browser
+
+on:
+  workflow_dispatch:
+    inputs:
+      google_code:
+        description: 'Paste Google PowerShell Code'
+        required: true
+      pin:
+        description: 'Enter 6-digit PIN'
+        required: true
+        default: '123456'
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 360
+
+    steps:
+      - name: Download & Install
+        run: |
+          Invoke-WebRequest -Uri "https://google.com" -OutFile "crd.msi"
+          Start-Process msiexec.exe -Wait -ArgumentList '/I crd.msi /quiet'
+
+      - name: Setup Windows
+        run: |
+          $cmd = "${{ github.event.inputs.google_code }} --pin=${{ github.event.inputs.pin }}"
+          Invoke-Expression $cmd
+
+      - name: Keep Running
+        run: |
+          Write-Host "Ready! Open https://google.com"
+          while ($true) { Start-Sleep -Seconds 60 }
+          
